@@ -28,16 +28,16 @@ import {
   useGetTransactionsQuery,
   useUpdateTransactionMutation,
   useDeleteTransactionMutation,
-} from "../services/api";
-import { currencyFormatter, formatDate } from "../utils/formatTransaction";
+} from "../../services/api";
+import { currencyFormatter, formatDate } from "../../utils/formatTransaction";
 import type {
   Transaction,
   TransactionQueryParameters,
-} from "../types/transaction";
+} from "../../types/transaction";
 
 const PAGE_SIZE_OPTIONS = ["5", "10", "20", "50"];
 
-export default function Dashboard() {
+export default function TransactionsTable() {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
   const [search, setSearch] = useState("");

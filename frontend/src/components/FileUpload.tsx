@@ -18,6 +18,7 @@ import type {
   DuplicateTransaction,
   ImportTransactionsResult,
 } from "../types/transaction";
+import { formatDate, formatSignedAmount } from "../utils/formatTransaction";
 
 export const FileUpload = ({
   onUploadSuccess,
@@ -238,11 +239,11 @@ export const FileUpload = ({
                         </Text>
 
                         <Text size="xs" c="dimmed">
-                          Date:{new Date(transaction.date).toLocaleDateString()}
+                          Date: {formatDate(transaction.date)}
                         </Text>
 
                         <Text size="xs" c="dimmed">
-                          Amount: {transaction.amount.toFixed(2)}
+                          Amount: {formatSignedAmount(transaction.amount)}
                         </Text>
 
                         <Text size="xs" c="dimmed">

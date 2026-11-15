@@ -136,5 +136,15 @@ namespace SpendTrack.Api.Repositories
 
             return result.DeletedCount > 0;
         }
+
+        public async Task<List<Transaction>> GetByDateRangeAsync(DateTime from, DateTime to)
+        {
+            var filter = Builders<Transaction>.Filter.Gte(t => t.Date, from)
+                & Builders<Transaction>.Filter.Lt(t => t.Date, to);
+
+            return await _transactions
+                .Find(filter)
+                .ToListAsync();
+        }
     }
 }

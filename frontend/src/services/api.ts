@@ -8,6 +8,10 @@ import type {
   TransactionQueryParameters,
   PagedResult,
 } from "../types/transaction";
+import type {
+  DashboardSummary,
+  DashboardSummaryParams,
+} from "../types/dashboard";
 
 export const api = createApi({
   reducerPath: "api",
@@ -75,6 +79,17 @@ export const api = createApi({
       },
       invalidatesTags: ["Transaction"],
     }),
+
+    getDashboardSummary: builder.query<
+      DashboardSummary,
+      DashboardSummaryParams
+    >({
+      query: (params) => ({
+        url: "dashboard/summary",
+        params,
+      }),
+      providesTags: ["Transaction"],
+    }),
   }),
 });
 
@@ -84,4 +99,5 @@ export const {
   useUpdateTransactionMutation,
   useDeleteTransactionMutation,
   useUploadTransactionsMutation,
+  useGetDashboardSummaryQuery
 } = api;

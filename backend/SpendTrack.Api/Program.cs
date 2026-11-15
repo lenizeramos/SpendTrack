@@ -17,6 +17,7 @@ builder.Services.AddSingleton<IBankCsvParser, PcCsvParser>();
 builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
 builder.Services.AddScoped<ITransactionService, TransactionService>();
 builder.Services.AddScoped<ICsvParsingService, CsvParsingService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 builder.Services.AddCors(options =>
 {

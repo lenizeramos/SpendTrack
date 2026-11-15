@@ -14,5 +14,6 @@ namespace SpendTrack.Api.Repositories
         Task<Transaction?> GetByIdAsync(string id);
         Task<Transaction?> UpdateAsync(string id, Transaction transaction);
         Task<bool> DeleteAsync(string id);
+        Task<List<Transaction>> GetByDateRangeAsync(DateTime from, DateTime to);
     }
 }
