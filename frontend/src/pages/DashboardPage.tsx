@@ -1,27 +1,81 @@
-import { Container, Stack, AppShell, Title } from "@mantine/core";
-import { FileUpload } from "../components/FileUpload";
+import {
+  Container,
+  Stack,
+  AppShell,
+  Title,
+  Button,
+  ActionIcon,
+  Group,
+} from "@mantine/core";
+import { FileUploadModal } from "../components/FileUploadModal";
 import TransactionsTable from "../components/transactions/TransactionsTable";
-import AddTransaction from "../components/AddTransaction";
+import AddTransactionModal from "../components/AddTransactionModal";
 import FinancialSummary from "../components/summary/FinancialSummary";
+import { useDisclosure } from "@mantine/hooks";
+import { LuPlus, LuUpload } from "react-icons/lu";
 
 function DashboardPage() {
+  const [addOpened, addModal] = useDisclosure(false);
+  const [importOpened, importModal] = useDisclosure(false);
+
   return (
     <AppShell header={{ height: 64 }}>
-      <Container size="sm" py="xl">
-        <Stack gap="lg">
-          <Title order={1} size="h3">
-            SpendTrack
-          </Title>
-          <AddTransaction />
-          <FileUpload
-            onUploadSuccess={() => {
-              console.log("CSV uploaded successfully");
-            }}
-          />
-          <FinancialSummary />
-          <TransactionsTable />
-        </Stack>
-      </Container>
+      <AppShell.Header>
+        <Container size="lg" h="100%">
+          <Group h="100%" justify="space-between" wrap="nowrap">
+            <Title order={1} size="h3">
+              SpendTrack
+            </Title>
+            <Group gap="sm" wrap="nowrap">
+              <Button
+                leftSection={<LuPlus size={16} />}
+                onClick={addModal.open}
+                visibleFrom="sm"
+              >
+                Add transaction
+              </Button>
+              <Button
+                variant="light"
+                leftSection={<LuUpload size={16} />}
+                onClick={importModal.open}
+                visibleFrom="sm"
+              >
+                Import CSV
+              </Button>
+
+              <ActionIcon
+                size="lg"
+                onClick={addModal.open}
+                hiddenFrom="sm"
+                aria-label="Add transaction"
+              >
+                <LuPlus size={18} />
+              </ActionIcon>
+              <ActionIcon
+                size="lg"
+                variant="light"
+                onClick={importModal.open}
+                hiddenFrom="sm"
+                aria-label="Import CSV"
+              >
+                <LuUpload size={18} />
+              </ActionIcon>
+            </Group>
+          </Group>
+        </Container>
+      </AppShell.Header>
+
+      <AppShell.Main>
+        <Container size="lg" py="lg">
+          <Stack gap="lg">
+            <FinancialSummary />
+            <TransactionsTable />
+          </Stack>
+        </Container>
+      </AppShell.Main>
+
+      <AddTransactionModal opened={addOpened} onClose={addModal.close} />
+      <FileUploadModal opened={importOpened} onClose={importModal.close} />
     </AppShell>
   );
 }
