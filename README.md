@@ -11,6 +11,10 @@ I built SpendTrack as my final project for CS50, but it is also something I use 
 
 I am a junior software developer, and I also used this project to learn. The frontend uses TypeScript and React, which I had some experience with. The backend is written in C#, a language I wanted to learn because I see it more and more at work.
 
+<img width="1912" height="926" alt="Captura de tela 2026-12-11 163552" src="https://github.com/user-attachments/assets/0a726541-d745-4ace-a8c4-a1896604a075" />
+
+<img width="1572" height="745" alt="Captura de tela 2026-12-11 164431" src="https://github.com/user-attachments/assets/df06b7a5-2ba9-4780-b2bd-043b10647470" />
+
 ## Features
 
 - **Import bank CSV files** from TD and PC Financial. The app detects the bank automatically, so you don't have to choose it.
